@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spam Email Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">📧</span>
+                Spam Detector
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#detector" class="nav-link">Detector</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Spam Email Detector</h1>
+                    <p class="hero-subtitle">Advanced Machine Learning powered spam detection system</p>
+                    <p class="hero-description">Identify spam emails with high accuracy using our AI-powered detection system.</p>
+                    <a href="#detector" class="btn btn-primary btn-lg">Get Started</a>
+                </div>
+                <div class="hero-image">
+                    <div class="email-icon">📧</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Detector Section -->
+        <section id="detector" class="detector">
+            <div class="container">
+                <h2 class="section-title">Email Spam Detector</h2>
+                <p class="section-subtitle">Paste your email content below to check if it's spam</p>
+
+                <div class="detector-card">
+                    <div class="input-group">
+                        <label for="emailInput" class="label">Email Content:</label>
+                        <textarea 
+                            id="emailInput" 
+                            class="email-input" 
+                            placeholder="Paste your email content here... For example: 'Free entry in 2 a wkly comp to win FA Cup final tkts'"
+                            rows="8"
+                        ></textarea>
+                        <div class="char-count">
+                            <span id="charCount">0</span> / <span id="charLimit">5000</span> characters
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="predictBtn" class="btn btn-primary">Analyze Email</button>
+                        <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                    </div>
+
+                    <!-- Loading spinner -->
+                    <div id="loading" class="loading hidden">
+                        <div class="spinner"></div>
+                        <p>Analyzing email...</p>
+                    </div>
+
+                    <!-- Result Section -->
+                    <div id="resultContainer" class="result-container hidden">
+                        <div id="resultContent" class="result-content">
+                            <div class="result-badge" id="resultBadge"></div>
+                            <div class="result-details">
+                                <h3>Analysis Result</h3>
+                                <p class="result-label">Classification: <span id="resultLabel"></span></p>
+                                <p class="result-confidence">Confidence: <span id="confidencePercent"></span>%</p>
+                                <div class="confidence-bar">
+                                    <div id="confidenceBar" class="confidence-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Error Section -->
+                    <div id="errorContainer" class="error-container hidden">
+                        <div class="error-icon">⚠️</div>
+                        <p id="errorMessage"></p>
+                    </div>
+                </div>
+
+                <!-- Example Buttons -->
+                <div class="examples-section">
+                    <h3>Try Examples:</h3>
+                    <div class="example-buttons">
+                        <button class="btn btn-outline" onclick="loadExample(0)">Spam Example 1</button>
+                        <button class="btn btn-outline" onclick="loadExample(1)">Spam Example 2</button>
+                        <button class="btn btn-outline" onclick="loadExample(2)">Ham Example 1</button>
+                        <button class="btn btn-outline" onclick="loadExample(3)">Ham Example 2</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">About This System</h2>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="about-icon">🤖</div>
+                        <h3>Machine Learning</h3>
+                        <p>Uses Naive Bayes classifier with TF-IDF vectorization for accurate spam detection.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">📊</div>
+                        <h3>High Accuracy</h3>
+                        <p>Trained on real-world spam and ham emails with high precision and recall rates.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">⚡</div>
+                        <h3>Real-time Results</h3>
+                        <p>Get instant classification results for your email content in milliseconds.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">🔒</div>
+                        <h3>Privacy Secure</h3>
+                        <p>Your email content is processed locally and not stored on our servers.</p>
+                    </div>
+                </div>
+
+                <div class="tech-stack">
+                    <h3>Technology Stack</h3>
+                    <div class="tech-items">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">Flask</span>
+                        <span class="tech-badge">scikit-learn</span>
+                        <span class="tech-badge">TF-IDF</span>
+                        <span class="tech-badge">Naive Bayes</span>
+                        <span class="tech-badge">HTML/CSS/JS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Spam Email Detection System. All rights reserved.</p>
+            <p>Built with ❤️ using Flask and Machine Learning</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
